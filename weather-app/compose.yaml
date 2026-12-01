@@ -1,0 +1,17 @@
+services:
+  weather-app:
+    build: .
+    restart: unless-stopped
+    user: "${APP_UID}:${APP_GID}"
+    ports:
+      - "127.0.0.1:${APP_PORT}:3000"
+    environment:
+      API_KEY: ${API_KEY:?Set API_KEY in .env}
+      BODY_SIZE_LIMIT: Infinity
+      ORIGIN: ${ORIGIN}
+    volumes:
+      - type: bind
+        source: ${DB_DIRECTORY}
+        target: /data
+        bind:
+          create_host_path: false

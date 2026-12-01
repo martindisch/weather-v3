@@ -17,6 +17,26 @@ Then you're good to go with `npm run dev`.
 
 ## Build & deploy
 
+### Docker Compose
+
+Initialize the env file:
+
+```sh
+cp .env.example .env
+```
+
+After configuring it, make sure to copy a database file to the directory you
+set up.
+
+Then you're ready to start the app:
+
+```sh
+docker compose up -d --build
+docker compose logs -f weather-app
+```
+
+### Without Docker
+
 After `npm run build` you can start the server with `node build`. Remember to
 have both the env variable `API_KEY` set (generate with something like
 `uuidgen`) and a `measurements.sqlite3` database in the working directory.
